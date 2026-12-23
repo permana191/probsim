@@ -254,14 +254,18 @@ function jalankanAnimasiVisual(data, params) {
   }, 80);
 }
 
-// Menampilkan langkah perhitungan satu per satu
+// Menampilkan langkah perhitungan
 function tampilkanLangkah(steps) {
   clearInterval(timerLangkah);
   var wadah = document.getElementById("steps-container");
   var isi = "";
 
   for (var i = 0; i < steps.length; i++) {
-    isi += '<div class="step-item" id="step-' + i + '"><strong>Langkah ' + (i + 1) + ':</strong> ' + steps[i] + '</div>';
+    var kelasWarna = (i % 2 === 1) ? "step-item merah" : "step-item";
+    isi += '<div class="' + kelasWarna + '" id="step-' + i + '">';
+    isi += '<div class="step-badge">' + (i + 1) + '</div>';
+    isi += '<div class="step-text">' + steps[i] + '</div>';
+    isi += '</div>';
   }
   wadah.innerHTML = isi;
 
@@ -274,13 +278,16 @@ function tampilkanLangkah(steps) {
     var el = document.getElementById("step-" + index);
     if (el) {
       el.classList.add("visible");
+      // Otomatis scroll sedikit mengikuti langkah yang sedang muncul
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     index++;
     if (index >= steps.length) {
       clearInterval(timerLangkah);
     }
-  }, 600);
+  }, 550);
 }
+
 
 // Membuat grafik PMF/PDF (Biru & Merah) dan CDF (Merah & Biru)
 function gambarGrafik(chartData) {
