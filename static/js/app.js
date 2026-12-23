@@ -261,8 +261,7 @@ function tampilkanLangkah(steps) {
   var isi = "";
 
   for (var i = 0; i < steps.length; i++) {
-    var kelasWarna = (i % 2 === 1) ? "step-item merah" : "step-item";
-    isi += '<div class="' + kelasWarna + '" id="step-' + i + '">';
+    isi += '<div class="step-item" id="step-' + i + '">';
     isi += '<div class="step-badge">' + (i + 1) + '</div>';
     isi += '<div class="step-text">' + steps[i] + '</div>';
     isi += '</div>';
@@ -278,7 +277,6 @@ function tampilkanLangkah(steps) {
     var el = document.getElementById("step-" + index);
     if (el) {
       el.classList.add("visible");
-      // Otomatis scroll sedikit mengikuti langkah yang sedang muncul
       el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     index++;
