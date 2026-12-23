@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Probabilitas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Sederhana -->
+    <div class="header">
+      <h1>Kalkulator Distribusi Probabilitas</h1>
+      <p>Diskrit dan Kontinu</p>
+    </div>
+
+    <!-- Navigasi Tombol Biasa -->
+    <div class="menu-box" id="sidebar">
+      <div class="menu-row">
+        <strong>Diskrit:</strong>
+        <button class="nav-btn active" data-dist="binomial">Binomial</button>
+        <button class="nav-btn" data-dist="geometrik">Geometrik</button>
+        <button class="nav-btn" data-dist="hypergeometrik">Hypergeometrik</button>
+        <button class="nav-btn" data-dist="poisson">Poisson</button>
+      </div>
+      <div class="menu-row">
+        <strong>Kontinu:</strong>
+        <button class="nav-btn" data-dist="uniform">Uniform</button>
+        <button class="nav-btn" data-dist="normal">Normal</button>
+        <button class="nav-btn" data-dist="gamma">Gamma</button>
+        <button class="nav-btn" data-dist="beta">Beta</button>
+      </div>
+    </div>
+
+    <!-- Judul Distribusi Aktif -->
+    <div class="judul-aktif">
+      <span id="dist-category">Diskrit</span> -
+      <strong id="dist-title">Distribusi Binomial</strong>
+    </div>
+
+    <!-- Form Input & Hasil Statistik -->
+    <div class="dua-kolom">
+      <div class="kotak">
+        <h3>Input Parameter</h3>
+        <form id="calc-form">
+          <div id="dynamic-inputs"></div>
+          <br />
+          <button type="submit" class="btn-hitung">Hitung</button>
+          <button type="button" id="btn-ai" class="btn-ai">Analisis AI</button>
+        </form>
+      </div>
+
+      <div class="kotak">
+        <h3>Hasil Statistik</h3>
+        <table class="tabel-hasil">
+          <tr>
+            <td>Rata-rata (Mean)</td>
+            <td><strong id="kpi-mean">-</strong></td>
+          </tr>
+          <tr>
+            <td>Varians</td>
+            <td><strong id="kpi-var">-</strong></td>
+          </tr>
+          <tr>
+            <td>Standar Deviasi</td>
+            <td><strong id="kpi-std">-</strong></td>
+          </tr>
+        </table>
+        <div id="prob-results"></div>
+      </div>
+    </div>
+
+    <!-- LAYOUT BARU: Simulasi Visual Penuh di Atas (tanpa label Otomatis) -->
+    <div class="kotak">
+      <div class="baris-judul">
+        <h3>Simulasi Visual</h3>
+      </div>
+      <div class="area-canvas">
+        <div id="stage-formula"></div>
+        <canvas id="stageCanvas" width="840" height="300"></canvas>
+      </div>
+    </div>
+
+    <!-- LAYOUT BARU: Langkah Perhitungan Penuh di Bawah Simulasi Visual -->
+    <div class="kotak">
+      <div class="baris-judul">
+        <h3>Langkah Perhitungan</h3>
+        <div>
+          <button id="btn-play" class="btn-kecil">Putar</button>
+          <button id="btn-reset" class="btn-kecil">Ulang</button>
+        </div>
+      </div>
+      <div id="steps-container" class="kotak-langkah"></div>
+    </div>
+
+    <!-- Grafik PMF/PDF & CDF Berdampingan -->
+    <div class="dua-kolom">
+      <div class="kotak">
+        <h4>Grafik PMF / PDF</h4>
+        <canvas id="primaryChart"></canvas>
+      </div>
+      <div class="kotak">
+        <h4>Grafik CDF (Kumulatif)</h4>
+        <canvas id="cdfChart"></canvas>
+      </div>
+    </div>
+
+    <div class="kotak">
+      <div class="baris-judul">
+        <h4>Histogram Simulasi Monte Carlo</h4>
+        <span id="sim-progress">Siap</span>
+      </div>
+      <canvas id="simChart"></canvas>
+    </div>
+
+    <!-- Output AI -->
+    <div class="kotak">
+      <h3>Rangkuman &amp; Studi Kasus AI</h3>
+      <div id="ai-output" class="teks-ai">
+        Klik tombol Analisis AI untuk melihat rangkuman dan soal studi kasus.
+      </div>
+    </div>
+
+    <!-- Elemen tersembunyi agar app.js tidak error -->
+    <button id="btn-menu-toggle" style="display:none;"></button>
+    <div id="formula-banner" style="display:none;"></div>
+    <p id="stage-caption" style="display:none;"></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
