@@ -238,18 +238,108 @@ body {
   color: #555555;
 }
 
-/* Responsif untuk layar HP */
+/* ================= LAYOUT KHUSUS HANDPHONE ================= */
 @media (max-width: 768px) {
   body {
-    padding: 5px;
+    padding: 0;
+    background-color: #ffffff;
   }
+
   .container {
+    border: none;
     padding: 10px;
   }
+
+  .header {
+    padding: 12px 10px;
+    margin: -10px -10px 10px -10px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
+  /* Menu Diskrit & Kontinu dibuat grid 2 kolom agar rapi di HP */
+  .menu-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .menu-row strong {
+    grid-column: span 2;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    margin: 0;
+    padding: 9px 6px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .judul-aktif {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  /* Semua kolom jadi 1 kolom vertikal */
   .dua-kolom {
     flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
   }
+
+  .kotak {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  /* Input & tombol lebih besar agar mudah ditekan jari */
+  .field input {
+    padding: 9px;
+    font-size: 15px;
+  }
+
+  .btn-hitung,
+  .btn-ai {
+    width: 100%;
+    padding: 11px;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .btn-kecil {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Simulasi & langkah tidak sempit di HP */
+  .area-canvas {
+    padding: 6px;
+  }
+
   .kotak-langkah {
     max-height: none;
+  }
+
+  .step-item {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  /* Canvas grafik pas dengan lebar layar HP */
+  #primaryChart,
+  #cdfChart,
+  #simChart {
+    max-width: 100%;
+    height: auto !important;
   }
 }
