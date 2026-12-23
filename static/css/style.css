@@ -205,20 +205,70 @@ body {
 }
 
 .kotak-langkah {
-  max-height: 290px;
+  max-height: 360px;
   overflow-y: auto;
+  padding-right: 4px;
 }
 
 .step-item {
-  border-left: 3px solid #2c5282;
-  background-color: #f9f9f9;
-  padding: 6px 8px;
-  margin-bottom: 6px;
-  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #d1d5db;
+  border-left: 4px solid #2563eb;
+  background-color: #f8fafc;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
   opacity: 0;
-  transition: opacity 0.3s;
+  transform: translateX(-14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
   overflow-x: auto;
 }
+
+.step-item.merah {
+  border-left-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.step-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.step-badge {
+  min-width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-item.merah .step-badge {
+  background-color: #dc2626;
+}
+
+.step-text {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .kotak-langkah {
+    max-height: none;
+  }
+
+  .step-item {
+    padding: 9px 10px;
+    font-size: 12.5px;
+  }
+}
+
 
 .step-item.visible {
   opacity: 1;
@@ -238,7 +288,7 @@ body {
   color: #555555;
 }
 
-/* ================= LAYOUT KHUSUS HANDPHONE ================= */
+/*layout hp*/
 @media (max-width: 768px) {
   body {
     padding: 0;
@@ -263,7 +313,7 @@ body {
     font-size: 12px;
   }
 
-  /* Menu Diskrit & Kontinu dibuat grid 2 kolom agar rapi di HP */
+  /* Menu Diskrit & Kontinu*/
   .menu-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -290,7 +340,7 @@ body {
     text-align: center;
   }
 
-  /* Semua kolom jadi 1 kolom vertikal */
+  /*kolom vertikal*/
   .dua-kolom {
     flex-direction: column;
     gap: 10px;
@@ -302,7 +352,7 @@ body {
     margin-bottom: 10px;
   }
 
-  /* Input & tombol lebih besar agar mudah ditekan jari */
+  /* Input & tombol*/
   .field input {
     padding: 9px;
     font-size: 15px;
@@ -321,7 +371,7 @@ body {
     font-size: 12px;
   }
 
-  /* Simulasi & langkah tidak sempit di HP */
+  /* Simulasi & langkah */
   .area-canvas {
     padding: 6px;
   }
